@@ -1,0 +1,58 @@
+[gd_scene load_steps=2 format=3 uid="uid://danj031klwxbf"]
+
+[ext_resource type="Script" uid="uid://5mux4wy6b745" path="res://scripts/mainmenu.gd" id="1_5mbse"]
+
+[node name="Mainmenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5mbse")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 482.0
+offset_top = 156.0
+offset_right = 666.0
+offset_bottom = 217.0
+theme_override_font_sizes/font_size = 44
+text = "Greeting"
+
+[node name="Buttons" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 523.0
+offset_top = 364.0
+offset_right = 623.0
+offset_bottom = 465.0
+
+[node name="StartButton" type="Button" parent="Buttons"]
+layout_mode = 2
+text = "Start"
+
+[node name="HowToPlayButton" type="Button" parent="Buttons"]
+layout_mode = 2
+text = "How to Play"
+
+[node name="QuitButton" type="Button" parent="Buttons"]
+layout_mode = 2
+text = "Quit"
+
+[node name="AnimationPlayer" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[connection signal="pressed" from="Buttons/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="Buttons/HowToPlayButton" to="." method="_on_how_to_play_button_pressed"]
+[connection signal="pressed" from="Buttons/QuitButton" to="." method="_on_quit_button_pressed"]
